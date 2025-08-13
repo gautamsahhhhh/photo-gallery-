@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Dashboard - Photo Gallery</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: #fff;
+            padding: 32px 40px 24px 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 24px;
+            color: #2193b0;
+        }
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+        .stat {
+            flex: 1 1 45%;
+            background: #f6f9fc;
+            margin: 10px;
+            padding: 18px 0;
+            border-radius: 10px;
+            text-align: center;
+            color: #2193b0;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(33,147,176,0.06);
+        }
+        .most-liked {
+            margin-top: 24px;
+            background: #e0eafc;
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+        }
+        .most-liked img {
+            max-width: 100%;
+            max-height: 180px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .actions a {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 22px;
+            background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 100%);
+            color: #fff;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .actions a:hover {
+            background: linear-gradient(90deg, #6dd5ed 0%, #2193b0 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>My Dashboard</h2>
+        <div class="stats">
+            <div class="stat">Albums<br>{{ total_albums }}</div>
+            <div class="stat">Photos<br>{{ total_photos }}</div>
+            <div class="stat">Likes<br>{{ likes_received }}</div>
+            <div class="stat">Comments<br>{{ comments_received }}</div>
+        </div>
+        {% if most_liked_photo %}
+        <div class="most-liked">
+            <h3>Most Liked Photo</h3>
+            <img src="{{ most_liked_photo.image.url }}" alt="Most Liked Photo">
+            <div><strong>{{ most_liked_photo.title }}</strong></div>
+            <div>{{ most_liked_photo.likes.count }} Likes</div>
+        </div>
+        {% endif %}
+        <div class="actions">
+            <a href="{% url 'upload_photo' %}">Upload Photo</a>
+            <a href="{% url 'my_photos' %}">My Photos</a>
+            <a href="{% url 'profile' %}">My Profile</a>
+        </div>
+    </div>
+</body>
+</html>

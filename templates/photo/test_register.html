@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Registration - Photo Gallery</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+        }
+        h1 {
+            color: #ff7e5f;
+            text-align: center;
+        }
+        .info {
+            background: #e0eafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #2193b0;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #ff7e5f 0%, #feb47b 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            margin: 10px 0;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background: linear-gradient(90deg, #feb47b 0%, #ff7e5f 100%);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: linear-gradient(90deg, #6c757d 0%, #adb5bd 100%);
+        }
+        .btn-secondary:hover {
+            background: linear-gradient(90deg, #adb5bd 0%, #6c757d 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Test User Registration</h1>
+        
+        <div class="info">
+            <strong>This will create a test user and automatically log you in.</strong>
+            <br>
+            Username: testuser_X (auto-generated)
+            <br>
+            Password: testpass123
+            <br>
+            Email: testuser_X@test.com
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn">Create Test User & Login</button>
+        </form>
+        
+        <a href="{% url 'debug_auth' %}" class="btn btn-secondary">Back to Debug</a>
+        <a href="{% url 'register' %}" class="btn btn-secondary">Real Registration</a>
+    </div>
+</body>
+</html>
