@@ -2,46 +2,336 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Profile - Photo Gallery</title>
+    <title>{{ user.username }}'s Profile - Photo Gallery</title>
     <style>
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
-            background: linear-gradient(120deg, #fbc2eb 0%, #a6c1ee 100%);
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
             margin: 0;
             padding: 0;
         }
         .container {
-            max-width: 400px;
-            margin: 60px auto;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .profile-header {
             background: #fff;
-            padding: 32px 40px 24px 40px;
             border-radius: 16px;
             box-shadow: 0 4px 24px rgba(0,0,0,0.10);
-            text-align: center;
+            overflow: hidden;
+            margin-bottom: 30px;
         }
-        h2 {
-            margin-bottom: 18px;
-            color: #8e54e9;
+        .cover-photo {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
         }
-        p {
+        .profile-photo-container {
+            position: absolute;
+            bottom: -50px;
+            left: 40px;
+        }
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .profile-info {
+            padding: 60px 40px 30px 40px;
+        }
+        .profile-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .profile-username {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .profile-bio {
             color: #555;
-            margin-bottom: 24px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            max-width: 600px;
         }
-        a {
-            color: #8e54e9;
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .detail-icon {
+            width: 20px;
+            height: 20px;
+            color: #2193b0;
+        }
+        .detail-text {
+            color: #666;
+            font-size: 14px;
+        }
+        .profile-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
         }
-        a:hover {
-            text-decoration: underline;
+        .btn:hover {
+            background: linear-gradient(90deg, #6dd5ed 0%, #2193b0 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(33, 147, 176, 0.3);
+        }
+        .btn-secondary {
+            background: linear-gradient(90deg, #6c757d 0%, #adb5bd 100%);
+        }
+        .btn-secondary:hover {
+            background: linear-gradient(90deg, #adb5bd 0%, #6c757d 100%);
+        }
+        .stats-section {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .stats-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2193b0;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .recent-photos {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+            padding: 30px;
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .photo-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .photo-item:hover {
+            transform: translateY(-5px);
+        }
+        .photo-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        .photo-info {
+            padding: 15px;
+        }
+        .photo-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .photo-date {
+            color: #666;
+            font-size: 12px;
+        }
+        .no-photos {
+            text-align: center;
+            color: #666;
+            padding: 40px;
+        }
+        .error-message {
+            color: #dc3545;
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .success-message {
+            color: #155724;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            .profile-photo-container {
+                left: 20px;
+            }
+            .profile-info {
+                padding: 60px 20px 30px 20px;
+            }
+            .profile-actions {
+                justify-content: center;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h2>Welcome, {{ user.username }}!</h2>
-        <p>Email: {{ user.email }}</p>
-        <a href="{% url 'logout' %}">Logout</a>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="{% if message.tags == 'error' %}error-message{% else %}success-message{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="profile-header">
+            <div class="cover-photo">
+                <div class="profile-photo-container">
+                    <img src="{{ profile.profile_photo_url }}" alt="{{ user.username }}" class="profile-photo">
+                </div>
+            </div>
+            <div class="profile-info">
+                <div class="profile-name">
+                    {% if user.first_name and user.last_name %}
+                        {{ user.first_name }} {{ user.last_name }}
+                    {% else %}
+                        {{ user.username }}
+                    {% endif %}
+                </div>
+                <div class="profile-username">@{{ user.username }}</div>
+                
+                {% if profile.bio %}
+                    <div class="profile-bio">{{ profile.bio }}</div>
+                {% endif %}
+                
+                <div class="profile-details">
+                    {% if profile.location %}
+                        <div class="detail-item">
+                            <span class="detail-icon">📍</span>
+                            <span class="detail-text">{{ profile.location }}</span>
+                        </div>
+                    {% endif %}
+                    {% if profile.website %}
+                        <div class="detail-item">
+                            <span class="detail-icon">🌐</span>
+                            <span class="detail-text">{{ profile.website }}</span>
+                        </div>
+                    {% endif %}
+                    {% if profile.phone_number %}
+                        <div class="detail-item">
+                            <span class="detail-icon">📞</span>
+                            <span class="detail-text">{{ profile.phone_number }}</span>
+                        </div>
+                    {% endif %}
+                    {% if profile.date_of_birth %}
+                        <div class="detail-item">
+                            <span class="detail-icon">🎂</span>
+                            <span class="detail-text">{{ profile.date_of_birth|date:"F d, Y" }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="profile-actions">
+                    <a href="{% url 'edit_profile' %}" class="btn">Edit Profile</a>
+                    <a href="{% url 'edit_credentials' %}" class="btn btn-secondary">Edit Account</a>
+                    <a href="{% url 'my_photos' %}" class="btn btn-secondary">My Photos</a>
+                    <a href="{% url 'dashboard' %}" class="btn btn-secondary">Dashboard</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stats-title">Your Activity</div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">{{ total_photos }}</div>
+                    <div class="stat-label">Photos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">{{ total_likes }}</div>
+                    <div class="stat-label">Likes Received</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">{{ total_comments }}</div>
+                    <div class="stat-label">Comments Received</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="recent-photos">
+            <div class="section-title">Recent Photos</div>
+            {% if user.photos.all %}
+                <div class="photos-grid">
+                    {% for photo in user.photos.all|slice:":6" %}
+                        <div class="photo-item">
+                            <img src="{{ photo.image.url }}" alt="{{ photo.title }}">
+                            <div class="photo-info">
+                                <div class="photo-title">{{ photo.title|truncatechars:20 }}</div>
+                                <div class="photo-date">{{ photo.uploaded_at|date:"M d, Y" }}</div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-photos">
+                    <p>No photos uploaded yet. <a href="{% url 'upload_photo' %}">Upload your first photo!</a></p>
+                </div>
+            {% endif %}
+        </div>
     </div>
 </body>
 </html>

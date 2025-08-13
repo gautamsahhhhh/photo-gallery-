@@ -1,11 +1,11 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect
 from django.contrib import messages
-from .models import Album, Photo, Like, Comment
-from .forms import PhotoUploadForm, CustomUserCreationForm
+from .models import Album, Photo, Like, Comment, UserProfile
+from .forms import PhotoUploadForm, CustomUserCreationForm, PhotoEditForm, UserProfileEditForm, UserCredentialsEditForm
 from django.db.models import Count
 from .models import Category
 
@@ -87,7 +87,70 @@ def logout_view(request):
 
 @login_required
 def profile_view(request):
-    return render(request, 'photo/profile.html')
+    user = request.user
+    try:
+        profile = user.profile
+    except UserProfile.DoesNotExist:
+        profile = UserProfile.objects.create(user=user)
+    
+    # Get user's photo statistics
+    total_photos = Photo.objects.filter(uploaded_by=user).count()
+    total_likes = Like.objects.filter(photo__uploaded_by=user).count()
+    total_comments = Comment.objects.filter(photo__uploaded_by=user).count()
+    
+    context = {
+        'user': user,
+        'profile': profile,
+        'total_photos': total_photos,
+        'total_likes': total_likes,
+        'total_comments': total_comments,
+    }
+    return render(request, 'photo/profile.html', context)
+
+@login_required
+def edit_profile_view(request):
+    user = request.user
+    try:
+        profile = user.profile
+    except UserProfile.DoesNotExist:
+        profile = UserProfile.objects.create(user=user)
+    
+    if request.method == 'POST':
+        form = UserProfileEditForm(request.POST, request.FILES, instance=profile)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Profile updated successfully!')
+            return redirect('profile')
+        else:
+            messages.error(request, 'Please correct the errors below.')
+    else:
+        form = UserProfileEditForm(instance=profile)
+    
+    context = {
+        'form': form,
+        'profile': profile,
+    }
+    return render(request, 'photo/edit_profile.html', context)
+
+@login_required
+def edit_credentials_view(request):
+    user = request.user
+    
+    if request.method == 'POST':
+        form = UserCredentialsEditForm(request.POST, instance=user)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Account information updated successfully!')
+            return redirect('profile')
+        else:
+            messages.error(request, 'Please correct the errors below.')
+    else:
+        form = UserCredentialsEditForm(instance=user)
+    
+    context = {
+        'form': form,
+    }
+    return render(request, 'photo/edit_credentials.html', context)
 
 @login_required
 def upload_photo_view(request):
@@ -123,6 +186,45 @@ def my_photos_view(request):
         'total_photos': photos.count(),
     }
     return render(request, 'photo/my_photos.html', context)
+
+@login_required
+def edit_photo_view(request, photo_id):
+    photo = get_object_or_404(Photo, id=photo_id, uploaded_by=request.user)
+    
+    if request.method == 'POST':
+        form = PhotoEditForm(request.POST, instance=photo)
+        if form.is_valid():
+            form.save()
+            messages.success(request, f'Photo "{photo.title}" updated successfully!')
+            return redirect('my_photos')
+        else:
+            messages.error(request, 'Please correct the errors below.')
+    else:
+        form = PhotoEditForm(instance=photo)
+    
+    # Get categories for the form
+    categories = Category.objects.all()
+    context = {
+        'form': form,
+        'photo': photo,
+        'categories': categories,
+    }
+    return render(request, 'photo/edit_photo.html', context)
+
+@login_required
+def delete_photo_view(request, photo_id):
+    photo = get_object_or_404(Photo, id=photo_id, uploaded_by=request.user)
+    
+    if request.method == 'POST':
+        photo_title = photo.title
+        photo.delete()
+        messages.success(request, f'Photo "{photo_title}" deleted successfully!')
+        return redirect('my_photos')
+    
+    context = {
+        'photo': photo,
+    }
+    return render(request, 'photo/delete_photo.html', context)
 
 # Debug view to check authentication
 def debug_auth_view(request):

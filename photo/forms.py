@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
-from .models import Photo, Category, Tag
+from .models import Photo, UserProfile
 
 class CustomUserCreationForm(UserCreationForm):
     email = forms.EmailField(required=True, widget=forms.EmailInput(attrs={
@@ -56,3 +56,72 @@ class PhotoUploadForm(forms.ModelForm):
                 'class': 'form-control'
             })
         }
+
+class PhotoEditForm(forms.ModelForm):
+    class Meta:
+        model = Photo
+        fields = ['title', 'description', 'category']
+        widgets = {
+            'title': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Enter photo title'
+            }),
+            'description': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 3,
+                'placeholder': 'Enter photo description (optional)'
+            }),
+            'category': forms.Select(attrs={
+                'class': 'form-control'
+            })
+        }
+
+class UserProfileEditForm(forms.ModelForm):
+    class Meta:
+        model = UserProfile
+        fields = ['profile_photo', 'bio', 'location', 'website', 'date_of_birth', 'phone_number']
+        widgets = {
+            'profile_photo': forms.FileInput(attrs={
+                'class': 'form-control',
+                'accept': 'image/*'
+            }),
+            'bio': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 4,
+                'placeholder': 'Tell us about yourself...'
+            }),
+            'location': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Where are you located?'
+            }),
+            'website': forms.URLInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Your website URL'
+            }),
+            'date_of_birth': forms.DateInput(attrs={
+                'class': 'form-control',
+                'type': 'date'
+            }),
+            'phone_number': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Your phone number'
+            })
+        }
+
+class UserCredentialsEditForm(forms.ModelForm):
+    first_name = forms.CharField(max_length=30, required=False, widget=forms.TextInput(attrs={
+        'class': 'form-control',
+        'placeholder': 'First name'
+    }))
+    last_name = forms.CharField(max_length=30, required=False, widget=forms.TextInput(attrs={
+        'class': 'form-control',
+        'placeholder': 'Last name'
+    }))
+    email = forms.EmailField(required=True, widget=forms.EmailInput(attrs={
+        'class': 'form-control',
+        'placeholder': 'Email address'
+    }))
+
+    class Meta:
+        model = User
+        fields = ['first_name', 'last_name', 'email']
